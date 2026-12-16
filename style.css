@@ -844,3 +844,27 @@ button {
     animation: none;
   }
 }
+/* Arreglo de campos fecha y hora en iPhone */
+.campo {
+  min-width: 0;
+}
+
+.campo input {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.campo input[type="date"],
+.campo input[type="time"] {
+  display: block;
+  text-align: left;
+}
+
+.campo input[type="date"]::-webkit-date-and-time-value,
+.campo input[type="time"]::-webkit-date-and-time-value {
+  text-align: left;
+  min-height: 1.3em;
+}
