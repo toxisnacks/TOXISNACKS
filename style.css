@@ -79,7 +79,7 @@ button {
 .hero {
   position: relative;
   z-index: 1;
-  padding: 42px 0 34px;
+  padding: 36px 0 34px;
   text-align: center;
   color: #ffffff;
   overflow: hidden;
@@ -124,18 +124,19 @@ button {
     opacity: 0.85;
   }
   100% {
-    transform: translateY(-760px) rotate(360deg);
+    transform: translateY(-900px) rotate(360deg);
     opacity: 0;
   }
 }
 
+/* Logo grande */
 .logo-ring {
-  width: 156px;
-  height: 156px;
+  width: clamp(210px, 46vw, 300px);
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
-  padding: 5px;
+  padding: 6px;
   background: linear-gradient(135deg, var(--amarillo-fiesta), var(--rosa-neon), var(--azul-electrico), var(--verde-limon));
-  box-shadow: 0 0 32px rgba(255, 46, 147, 0.55);
+  box-shadow: 0 0 44px rgba(255, 46, 147, 0.6);
   animation: flotarLogo 3.6s ease-in-out infinite;
 }
 
@@ -155,7 +156,7 @@ button {
   color: var(--amarillo-fiesta);
   align-items: center;
   justify-content: center;
-  font-size: 1.15rem;
+  font-size: 1.7rem;
   font-weight: 700;
 }
 
@@ -190,9 +191,23 @@ button {
 
 .subtitulo {
   max-width: 640px;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   line-height: 1.55;
   color: #f3e8ff;
+}
+
+.zona-servicio {
+  background: linear-gradient(135deg, rgba(255, 46, 147, 0.28), rgba(255, 123, 0, 0.28));
+  border: 2px solid rgba(255, 208, 0, 0.7);
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.zona-servicio strong {
+  color: var(--amarillo-fiesta);
 }
 
 .pills-incluidos {
@@ -200,7 +215,7 @@ button {
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 .pills-incluidos span {
@@ -321,6 +336,10 @@ button {
   box-shadow: 0 6px 16px rgba(255, 46, 147, 0.35);
 }
 
+.paso-num-emoji {
+  font-size: 1.4rem;
+}
+
 .paso-header h2 {
   font-size: 1.45rem;
   color: var(--texto-oscuro);
@@ -376,11 +395,12 @@ button {
   color: var(--texto-suave);
 }
 
+/* Filtros */
 .filtros-section {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 24px;
+  margin-bottom: 14px;
 }
 
 .filtro-btn {
@@ -407,6 +427,13 @@ button {
   box-shadow: 0 6px 18px rgba(255, 46, 147, 0.32);
 }
 
+.nota-disponibilidad {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--texto-suave);
+  margin-bottom: 20px;
+}
+
 .secciones-toppings {
   display: flex;
   flex-direction: column;
@@ -419,27 +446,50 @@ button {
   border: 2px solid transparent;
 }
 
-.bloque-categoria[data-cat="Dulce"] {
+.bloque-categoria[data-cat="dulce"] {
   background: linear-gradient(135deg, #fff0f7, #fff7e6);
   border-color: #ffd1e8;
 }
 
-.bloque-categoria[data-cat="Salado"] {
+.bloque-categoria[data-cat="salado"] {
   background: linear-gradient(135deg, #eefaff, #f1fff7);
   border-color: #c7eeff;
 }
 
-.bloque-categoria[data-cat="Enchilado"] {
+.bloque-categoria[data-cat="enchilado"] {
   background: linear-gradient(135deg, #fff1eb, #fff0f0);
   border-color: #ffc9b8;
 }
 
+.bloque-categoria[data-cat="fruta"] {
+  background: linear-gradient(135deg, #f0fff4, #fffbe8);
+  border-color: #bfeccb;
+}
+
+.bloque-categoria[data-cat="sopa"] {
+  background: linear-gradient(135deg, #fff9e6, #fff1e0);
+  border-color: #ffe3a3;
+}
+
+.bloque-categoria[data-cat="nachos"] {
+  background: linear-gradient(135deg, #fff6e0, #ffefe5);
+  border-color: #ffd9a8;
+}
+
 .categoria-titulo {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   margin-bottom: 14px;
   font-size: 1.4rem;
+}
+
+.categoria-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .categoria-badge {
@@ -449,6 +499,11 @@ button {
   padding: 4px 11px;
   border-radius: 999px;
   background: rgba(29, 18, 43, 0.08);
+}
+
+.categoria-badge.limite {
+  background: var(--rosa-neon);
+  color: #ffffff;
 }
 
 /* ---------- Toppings en lista ---------- */
@@ -491,6 +546,15 @@ button {
   cursor: not-allowed;
 }
 
+.topping-card.no-disponible {
+  background: #f4f1f7;
+}
+
+.topping-card.no-disponible .topping-nombre {
+  text-decoration: line-through;
+  color: var(--texto-suave);
+}
+
 .topping-emoji {
   font-size: 2.1rem;
   line-height: 1;
@@ -531,9 +595,48 @@ button {
   white-space: nowrap;
 }
 
+.topping-check.agotado {
+  background: #ffe0e6;
+  color: #c9184a;
+}
+
 .topping-card.seleccionado .topping-check {
   background: var(--verde-limon);
   color: #ffffff;
+}
+
+/* ---------- Paquete incluye ---------- */
+
+.incluye-box {
+  background: linear-gradient(135deg, #fffdf9, #fff4fb);
+  border-color: rgba(255, 46, 147, 0.25);
+}
+
+.incluye-lista {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.incluye-lista li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border: 2px solid #f0e2f7;
+  border-radius: var(--radio-md);
+  padding: 13px 16px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--texto-oscuro);
+}
+
+.incluye-lista li span {
+  font-size: 1.6rem;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
 /* ---------- Resumen ---------- */
@@ -785,6 +888,9 @@ button {
   color: #d6c2f2;
   font-size: 0.9rem;
   padding: 20px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 /* ---------- Responsive ---------- */
@@ -810,6 +916,11 @@ button {
     font-size: 0.7rem;
   }
 
+  .zona-servicio {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+
   .topping-card {
     padding: 12px;
     gap: 12px;
@@ -829,6 +940,10 @@ button {
     padding: 6px 10px;
   }
 
+  .incluye-lista {
+    grid-template-columns: 1fr;
+  }
+
   .slide-item {
     width: 205px;
     height: 155px;
@@ -844,7 +959,9 @@ button {
     animation: none;
   }
 }
-/* Arreglo de campos fecha y hora en iPhone */
+
+/* ---------- Arreglo de campos fecha y hora en iPhone ---------- */
+
 .campo {
   min-width: 0;
 }

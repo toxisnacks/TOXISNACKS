@@ -35,13 +35,17 @@
       <span class="badge-evento">🎉 BARRA DE SNACKS PARA EVENTOS</span>
       <h1 class="titulo-marca">TOXISNACKS</h1>
       <p class="subtitulo">
-        Arma tu mesa a tu gusto eligiendo entre <strong>5 y 14 ingredientes</strong>.
+        Arma tu barra a tu gusto eligiendo tus <strong>11 toppings favoritos</strong>.
       </p>
+
+      <div class="zona-servicio">
+        📍 Servicio en <strong>Saltillo</strong>, <strong>Ramos Arizpe</strong> y <strong>Arteaga</strong>
+      </div>
 
       <div class="pills-incluidos">
         <span>🔥 ¡Tu antojo, a tu manera!</span>
         <span>🎉 Haz de tu fiesta la más sabrosa</span>
-        <span>😋 Dulce, salado y enchilado... ¡tú mandas!</span>
+        <span>😋 Dulce, salado, fruta y más... ¡tú mandas!</span>
       </div>
 
       <div class="vasos-show" aria-label="Ilustraciones de vasos preparados">
@@ -67,7 +71,7 @@
           <figcaption>Vaso dulcero</figcaption>
         </figure>
 
-        <!-- Sopa preparada -->
+        <!-- Sopa instantánea -->
         <figure class="vaso" style="--d:0.5s;">
           <svg viewBox="0 0 120 150" role="img" aria-label="Ilustración de sopa instantánea preparada con chile y cebollín">
             <path class="vapor" d="M42 40 Q36 30 42 22 Q48 14 42 6" style="animation-delay:0s" />
@@ -85,7 +89,7 @@
             <path d="M60 102 Q52 110 60 116 Q68 110 60 102 Z" fill="#ff7b00" />
             <rect x="16" y="68" width="88" height="9" rx="4" fill="#ffd000" />
           </svg>
-          <figcaption>Sopa preparada</figcaption>
+          <figcaption>Nissin / Maruchan</figcaption>
         </figure>
 
         <!-- Fruta con chamoy -->
@@ -112,9 +116,9 @@
           <figcaption>Fruta con chamoy</figcaption>
         </figure>
 
-        <!-- Botana enchilada -->
+        <!-- Nachos preparados -->
         <figure class="vaso" style="--d:1.5s;">
-          <svg viewBox="0 0 120 150" role="img" aria-label="Ilustración de vaso de botana enchilada con limón">
+          <svg viewBox="0 0 120 150" role="img" aria-label="Ilustración de vaso de nachos preparados con salsa, jalapeño y limón">
             <polygon points="26,68 44,36 60,68" fill="#ffb703" />
             <polygon points="48,68 68,30 86,68" fill="#ffd000" />
             <polygon points="70,68 88,40 102,68" fill="#ffa200" />
@@ -122,6 +126,10 @@
             <circle cx="70" cy="52" r="2" fill="#d7263d" />
             <circle cx="88" cy="58" r="2" fill="#d7263d" />
             <path d="M30 62 Q48 50 64 64 T96 60" fill="none" stroke="#a4161a" stroke-width="4" stroke-linecap="round" />
+            <circle cx="40" cy="58" r="5" fill="#5fb336" />
+            <circle cx="40" cy="58" r="2.5" fill="#cdeeb0" />
+            <circle cx="78" cy="56" r="5" fill="#5fb336" />
+            <circle cx="78" cy="56" r="2.5" fill="#cdeeb0" />
             <path d="M84 28 A12 12 0 0 1 108 28 Z" fill="#8bd450" />
             <path d="M22 74 L98 74 L89 140 Q88 146 82 146 L38 146 Q32 146 31 140 Z" fill="#ff7b00" />
             <path d="M25.5 98 L94.5 98 L92.5 118 L27.5 118 Z" fill="#ffd000" />
@@ -130,7 +138,7 @@
             <circle class="brillo" cx="20" cy="46" r="3" style="animation-delay:0.5s" />
             <circle class="brillo" cx="106" cy="76" r="2.5" style="animation-delay:1.4s" />
           </svg>
-          <figcaption>Botana enchilada</figcaption>
+          <figcaption>Nachos preparados</figcaption>
         </figure>
       </div>
       <p class="nota-ilustrativa">*Imágenes ilustrativas. El producto final puede variar.</p>
@@ -149,9 +157,9 @@
 
       <div class="grid-datos">
         <div class="campo">
-          <label for="personas">¿Para cuántas personas? (10 a 200)</label>
-          <input type="number" id="personas" min="10" max="200" step="1" placeholder="ej. 50" required />
-          <small class="ayuda-campo">Mínimo 10 personas, máximo 200 personas.</small>
+          <label for="personas">¿Para cuántas personas?</label>
+          <input type="number" id="personas" min="20" step="1" placeholder="ej. 50" required />
+          <small class="ayuda-campo">Mínimo 20 personas.</small>
         </div>
 
         <div class="campo">
@@ -176,19 +184,36 @@
       <div class="paso-header">
         <span class="paso-num">2</span>
         <div>
-          <h2 id="titulo-paso2">Elige tus toppings (mínimo 5, máximo 14)</h2>
-          <p>Toca cada renglón para agregar o quitar toppings a tu barra.</p>
+          <h2 id="titulo-paso2">Elige tus 11 toppings</h2>
+          <p>Deben ser exactamente 11 toppings. Toca cada renglón para agregar o quitar.</p>
         </div>
       </div>
 
-      <div class="filtros-section" role="group" aria-label="Filtrar por categoría">
-        <button type="button" class="filtro-btn activo" data-categoria="todos">🌈 Todos</button>
-        <button type="button" class="filtro-btn" data-categoria="Dulce">🍬 Dulce</button>
-        <button type="button" class="filtro-btn" data-categoria="Salado">🥨 Salado</button>
-        <button type="button" class="filtro-btn" data-categoria="Enchilado">🌶️ Enchilado</button>
-      </div>
+      <div id="filtros" class="filtros-section" role="group" aria-label="Filtrar por categoría"></div>
+
+      <p class="nota-disponibilidad">*Todos los toppings están sujetos a disponibilidad.</p>
 
       <div id="contenedor-secciones" class="secciones-toppings"></div>
+    </section>
+
+    <section class="card-paso incluye-box" aria-labelledby="titulo-incluye">
+      <div class="paso-header">
+        <span class="paso-num paso-num-emoji" aria-hidden="true">🎁</span>
+        <div>
+          <h2 id="titulo-incluye">Tu paquete incluye</h2>
+          <p>Todo esto va incluido con tu barra de snacks.</p>
+        </div>
+      </div>
+
+      <ul class="incluye-lista">
+        <li><span aria-hidden="true">🌶️</span> Chamoy</li>
+        <li><span aria-hidden="true">🔥</span> Salsa Valentina</li>
+        <li><span aria-hidden="true">🍋</span> Limón</li>
+        <li><span aria-hidden="true">🍴</span> Tenedores</li>
+        <li><span aria-hidden="true">🥄</span> Cucharas</li>
+        <li><span aria-hidden="true">🧻</span> Servilletas</li>
+        <li><span aria-hidden="true">🥤</span> Vasos con stickers personalizados</li>
+      </ul>
     </section>
 
     <section class="card-paso resumen-box" aria-labelledby="titulo-resumen">
@@ -196,7 +221,7 @@
         <div>
           <h2 id="titulo-resumen">Tu barra seleccionada</h2>
           <p id="estado-seleccion" class="estado-texto">
-            Llevas <strong>0</strong> de <strong>14</strong> toppings (necesitas al menos <strong>5</strong>).
+            Llevas <strong>0</strong> de <strong>11</strong> toppings (deben ser exactamente <strong>11</strong>).
           </p>
         </div>
         <button type="button" id="btn-limpiar" class="btn-secundario">Limpiar selección</button>
@@ -216,11 +241,11 @@
 
   <div class="barra-flotante" id="barra-flotante">
     <div class="flotante-info">
-      <span id="flotante-contador" class="flotante-num">0 / 14 toppings</span>
+      <span id="flotante-contador" class="flotante-num">0 / 11 toppings</span>
       <div class="progreso-track">
         <div id="progreso-fill" class="progreso-fill"></div>
       </div>
-      <span id="flotante-aviso" class="flotante-aviso">Mínimo 5 para enviar</span>
+      <span id="flotante-aviso" class="flotante-aviso">Elige exactamente 11 toppings</span>
     </div>
     <a href="#titulo-resumen" class="btn-ir-resumen">Ver resumen</a>
   </div>
@@ -238,6 +263,7 @@
 
   <footer class="footer">
     <p><strong>TOXISNACKS</strong> · Barra de Snacks · WhatsApp: 871 471 2604</p>
+    <p>📍 Servicio en Saltillo, Ramos Arizpe y Arteaga</p>
   </footer>
 
   <script src="script.js"></script>
