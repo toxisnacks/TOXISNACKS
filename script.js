@@ -1,3 +1,18 @@
+/* Siempre empezar arriba al abrir la página */
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+function irArriba() {
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+}
+
+window.addEventListener("load", irArriba);
+window.addEventListener("pageshow", function (e) {
+  if (e.persisted) {
+    irArriba();
+  }
+});
 /* =========================================================
    CONFIGURACIÓN GENERAL (aquí cambias lo más común)
    ========================================================= */
