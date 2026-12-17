@@ -16,7 +16,7 @@ window.addEventListener("pageshow", function (e) {
 /* =========================================================
    CONFIGURACIÓN GENERAL (aquí cambias lo más común)
    ========================================================= */
-var WHATSAPP_NUMERO = "528714712604"; // 52 + número, sin + ni espacios
+var WHATSAPP_NUMERO = "528442950114"; // 52 + número, sin + ni espacios
 var TOTAL_TOPPINGS = 11;              // cantidad exacta de toppings
 var MIN_PERSONAS = 20;                // mínimo de personas (sin máximo)
 
